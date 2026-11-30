@@ -135,7 +135,12 @@ final class ExpressForms extends DashboardController
 
         $forms = [];
         foreach ($helper->getFormResultNodes() as $child) {
-            $entryList = new EntryList($this->getEntity($child));
+            $entity = $this->getEntity($child);
+            if (!$entity) {
+                continue;
+            }
+
+            $entryList = new EntryList($entity);
 
             $forms[] = [
                 'id' => $child->getTreeNodeID(),
